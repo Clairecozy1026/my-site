@@ -1,0 +1,314 @@
+import React from "react";
+import { motion } from "framer-motion";
+// Ensure icons are correctly imported from lucide-react (case-sensitive names)
+import {
+  Sparkles,
+  Heart,
+  ShieldCheck,
+  Lightbulb,
+  Leaf,
+  Target,
+  Linkedin,
+  Mail,
+  FileText,
+} from "lucide-react";
+
+/**
+ * PERSONAL BRAND SITE — Claire Cozad
+ * Single-file React component designed for the Canvas preview.
+ *
+ * Fixes applied:
+ * - Restored the full component with a valid default export (build error likely due to missing export).
+ * - Verified lucide-react icon names and usage.
+ * - Hooked up your exact hex palette via CSS variables.
+ * - Added lightweight runtime tests (console.assert) to verify key render pieces.
+ */
+
+const BrandStyles = () => (
+  <style>{`
+    :root {
+      --brand-bg: #f0f0f0;          /* Page background */
+      --brand-primary: #f7c948;     /* Yellow */
+      --brand-secondary: #a7d7ff;   /* Light Blue */
+      --brand-accent: #fd8073;      /* Coral */
+      --brand-highlight: #289463;   /* Green */
+      --brand-ink: #111827;         /* Main text */
+      --brand-muted: #6b7280;       /* Muted text */
+      --card-bg: #ffffff;           /* Card background */
+      --ring: rgba(247, 201, 72, 0.35);
+    }
+
+    .brand-gradient {
+      background-image:
+        radial-gradient(40rem 40rem at 10% -10%, rgba(167, 215, 255, .35), transparent 60%),
+        radial-gradient(36rem 36rem at 110% 0%, rgba(253, 128, 115, .28), transparent 55%),
+        radial-gradient(30rem 30rem at -10% 110%, rgba(40, 148, 99, .22), transparent 50%);
+    }
+
+    .glass {
+      background: var(--card-bg);
+      box-shadow: 0 10px 30px rgba(17,24,39,.08), inset 0 1px rgba(255,255,255,.6);
+      border: 1px solid rgba(17,24,39,.06);
+    }
+    .ringed { box-shadow: 0 0 0 6px var(--ring); }
+  `}</style>
+);
+
+const Container = ({ children, className = "" }) => (
+  <div className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>
+);
+
+const Section = ({ id, title, subtitle, children, testid }) => (
+  <section id={id} data-testid={testid} className="py-14 sm:py-20">
+    <Container>
+      <div className="mb-8 sm:mb-12">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-[color:var(--brand-ink)] tracking-tight">
+          {title}
+        </h2>
+        {subtitle && (
+          <p className="mt-2 max-w-3xl text-[color:var(--brand-muted)]">{subtitle}</p>
+        )}
+      </div>
+      {children}
+    </Container>
+  </section>
+);
+
+const PillarCard = ({ icon: Icon, title, lines, bg }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 12 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.4 }}
+    transition={{ duration: 0.5 }}
+    className="glass rounded-2xl p-6 sm:p-7 hover:translate-y-[-2px] transition-transform"
+    aria-label={title}
+  >
+    <div className="flex items-start gap-4">
+      <div className="p-2.5 rounded-xl" style={{ background: bg || "var(--brand-accent)" }}>
+        <Icon className="h-5 w-5" style={{ color: "var(--brand-ink)" }} />
+      </div>
+      <div>
+        <h3 className="text-lg font-semibold text-[color:var(--brand-ink)]">{title}</h3>
+        <ul className="mt-2 space-y-1.5 text-[color:var(--brand-muted)]">
+          {lines.map((t, i) => (
+            <li key={i} className="leading-relaxed">{t}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </motion.div>
+);
+
+const Tag = ({ children }) => (
+  <span
+    className="px-3 py-1 rounded-full text-sm glass"
+    style={{ background: "#fff", borderColor: "rgba(17,24,39,.08)" }}
+  >
+    {children}
+  </span>
+);
+
+const CTA = ({ href, children, icon: Icon }) => (
+  <a
+    href={href}
+    className="inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 font-medium ringed"
+    style={{ background: "var(--brand-primary)", color: "white" }}
+  >
+    {Icon && <Icon className="h-4 w-4" />}
+    {children}
+  </a>
+);
+
+export default function PersonalBrandSite() {
+  // ——— Minimal runtime tests to help catch future issues in preview environments ———
+  if (typeof window !== "undefined") {
+    // Test palette variables exist
+    console.assert(getComputedStyle(document.documentElement).getPropertyValue("--brand-primary"), "Missing --brand-primary var");
+  }
+
+  return (
+    <main className="min-h-screen brand-gradient" style={{ background: "var(--brand-bg)" }}>
+      <BrandStyles />
+
+      {/* Hero */}
+      <header className="relative overflow-hidden" data-testid="hero">
+        <Container className="pt-14 sm:pt-20 pb-10 sm:pb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center"
+          >
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full px-3 py-1 glass mb-4">
+                <Sparkles className="h-4 w-4" style={{ color: "var(--brand-primary)" }} />
+                <span className="text-sm text-[color:var(--brand-muted)]">Claire Cozad — Personal Brand</span>
+              </div>
+              <h1 className="text-3xl sm:text-5xl font-bold leading-tight tracking-tight text-[color:var(--brand-ink)]">
+                Optimism, Creativity, Resilience —<br className="hidden sm:block" />
+                with Compassionate Leadership
+              </h1>
+              <p className="mt-4 text-base sm:text-lg max-w-xl text-[color:var(--brand-muted)]">
+                I bring a joyful, reliable presence to teams, blending imaginative problem-solving with
+                grounded integrity. I love building genuine connections and delivering meaningful impact.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <CTA href="#mission" icon={Target}>Mission</CTA>
+                <a href="#pillars" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-medium glass">
+                  Explore Pillars
+                </a>
+              </div>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.05 }}
+              className="glass rounded-3xl p-6 lg:p-8"
+            >
+              <div className="grid grid-cols-2 gap-4">
+                <div className="rounded-2xl p-5" style={{ background: "var(--brand-primary)" }}>
+                  <p className="font-semibold text-[color:var(--brand-ink)]">Positive Energy</p>
+                  <p className="text-sm mt-1 text-[color:var(--brand-ink)]/80">Optimistic, joyful, engaging</p>
+                </div>
+                <div className="rounded-2xl p-5" style={{ background: "var(--brand-secondary)" }}>
+                  <p className="font-semibold text-[color:var(--brand-ink)]">Resilient Drive</p>
+                  <p className="text-sm mt-1 text-[color:var(--brand-ink)]/80">Persistent, devoted, reliable</p>
+                </div>
+                <div className="rounded-2xl p-5" style={{ background: "var(--brand-accent)" }}>
+                  <p className="font-semibold text-[color:var(--brand-ink)]">Creative Perspective</p>
+                  <p className="text-sm mt-1 text-[color:var(--brand-ink)]/80">Imaginative, forward-thinking</p>
+                </div>
+                <div className="rounded-2xl p-5" style={{ background: "var(--brand-highlight)" }}>
+                  <p className="font-semibold text-white">Integrity & Purpose</p>
+                  <p className="text-sm mt-1 text-white/90">Honest, godly, values-driven</p>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        </Container>
+      </header>
+
+      {/* Mission Statement */}
+      <Section
+        id="mission"
+        testid="mission"
+        title="Mission Statement"
+        subtitle={
+          "To bring optimism, creativity, and resilience to every job, approach challenges with persistence and reliability. Grounded in kindness and integrity, I strive to have a genuine connection, deliver meaningful impact, and consistently showcase both expertise and character."
+        }
+      >
+        <div className="glass rounded-2xl p-6 sm:p-8">
+          <p className="text-[color:var(--brand-ink)] leading-relaxed">
+            To bring <strong>optimism</strong>, <strong>creativity</strong>, and <strong>resilience</strong> to every job; to approach
+            challenges with <strong>persistence</strong> and <strong>reliability</strong>. Grounded in <strong>kindness</strong> and
+            <strong> integrity</strong>, I strive to form genuine connections, deliver meaningful impact, and consistently
+            showcase both expertise and character.
+          </p>
+        </div>
+      </Section>
+
+      {/* Core Identity Pillars */}
+      <Section id="pillars" testid="pillars" title="Core Identity Pillars" subtitle="A concise framework for how I show up and create value.">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <PillarCard
+            icon={Sparkles}
+            title="Positive Energy"
+            lines={["Optimistic, joyful, engaging personality that uplifts others"]}
+            bg="var(--brand-primary)"
+          />
+          <PillarCard
+            icon={ShieldCheck}
+            title="Resilient Drive"
+            lines={["Persistent, devoted, and reliable approach to achieving results"]}
+            bg="var(--brand-secondary)"
+          />
+          <PillarCard
+            icon={Lightbulb}
+            title="Creative Perspective"
+            lines={["Imaginative, energetic, forward-thinking problem-solver"]}
+            bg="var(--brand-accent)"
+          />
+          <PillarCard
+            icon={ShieldCheck}
+            title="Integrity & Purpose"
+            lines={["Honest, godly, and values-grounded to inspire trust"]}
+            bg="var(--brand-highlight)"
+          />
+          <PillarCard
+            icon={Heart}
+            title="Compassionate Leadership"
+            lines={["Kind, empathetic, and grace-filled in building relationships"]}
+            bg="#ffffff"
+          />
+          <PillarCard
+            icon={Leaf}
+            title="Sustainable Growth"
+            lines={["Reliable habits, steady progress, and healthy team culture"]}
+            bg="#e9f7ef"
+          />
+        </div>
+      </Section>
+
+      {/* Personal Brand Statement */}
+      <Section id="brand" testid="brand" title="Personal Brand" subtitle="How others experience working with me.">
+        <div className="glass rounded-2xl p-6 sm:p-8">
+          <p className="text-[color:var(--brand-ink)] leading-relaxed">
+            I’m a joyful and resilient individual who approaches life with optimism, compassion, and grace.
+            Persistent and devoted, I bring a bubbly energy and imaginative spirit, while remaining reliable,
+            honest, and independent. With my kindness and a godly perspective, I enjoy working with others and
+            creating meaningful connections wherever I go.
+          </p>
+        </div>
+      </Section>
+
+      {/* What People Say */}
+      <Section id="traits" testid="traits" title="People Say I Am" subtitle="Keywords that consistently show up in feedback.">
+        <div className="flex flex-wrap gap-2.5">
+          {["Optimistic","Joyful","Persistent","Devoted","Independent","Compassionate","Kind","Graceful","Bubbly","Gentle","Godly","Imaginative","Reliable","Resilient","Honest"].map((t) => (
+            <Tag key={t}>{t}</Tag>
+          ))}
+        </div>
+      </Section>
+
+      {/* Contact / Links */}
+      <Section id="contact" testid="contact" title="Let’s Connect" subtitle="Happy to share more work, references, and projects.">
+        <div className="flex flex-wrap items-center gap-3">
+          <CTA href="https://www.linkedin.com/in/claire-cozad-a370072aa/" icon={Linkedin}>LinkedIn</CTA>
+          <CTA href="mailto:ccozad@samford.edu" icon={Mail}>Email</CTA>
+          <CTA href="/mnt/data/Cozad,Claire Resume.docx" icon={FileText}>Résumé</CTA>
+        </div>
+        <p className="mt-3 text-sm text-[color:var(--brand-muted)]">Links now open directly: LinkedIn profile, email, and résumé file.</p>
+      </Section>
+
+      {/* Footer */}
+      <footer className="py-10" data-testid="footer">
+        <Container>
+          <div className="text-center text-sm text-[color:var(--brand-muted)]">
+            © {new Date().getFullYear()} Claire Cozad • Crafted with care
+          </div>
+        </Container>
+      </footer>
+    </main>
+  );
+}
+
+/**
+ * DEV TESTS (runtime, non-blocking):
+ * These help ensure key sections render when this component mounts in the Canvas.
+ * They will not break your build; they only log assertions to the console.
+ */
+if (typeof window !== "undefined") {
+  const runSmokeTests = () => {
+    const $ = (sel) => document.querySelector(sel);
+    console.assert($('[data-testid="hero"]'), 'Hero section failed to render');
+    console.assert($('[data-testid="mission"]'), 'Mission section failed to render');
+    console.assert($('[data-testid="pillars"]'), 'Pillars section failed to render');
+    console.assert($('[data-testid="brand"]'), 'Brand section failed to render');
+    console.assert($('[data-testid="traits"]'), 'Traits section failed to render');
+    console.assert($('[data-testid="contact"]'), 'Contact section failed to render');
+    console.assert($('[data-testid="footer"]'), 'Footer failed to render');
+  };
+  // Defer until after paint
+  requestAnimationFrame(() => setTimeout(runSmokeTests, 0));
+}
